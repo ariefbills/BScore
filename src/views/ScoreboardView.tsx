@@ -636,27 +636,52 @@ export const ScoreboardView: React.FC<{ fixtureId?: string }> = ({ fixtureId }) 
               </label>
               <select
                 value={source.bestOf}
-                onChange={(e) => commit({ ...source, bestOf: Number(e.target.value) as 1 | 3 }, false)}
+                onChange={(e) => commit({ ...source, bestOf: Number(e.target.value) as 1 | 3 | 5 }, false)}
                 className="w-full h-10 px-3 rounded-xl border border-[#dde4ee] dark:border-[#1f2b3e] bg-transparent text-sm"
               >
                 <option value={1} className="bg-white dark:bg-[#0f1623]">1 Game</option>
                 <option value={3} className="bg-white dark:bg-[#0f1623]">Best of 3</option>
+                <option value={5} className="bg-white dark:bg-[#0f1623]">Best of 5</option>
               </select>
             </div>
             <div>
               <label className="block text-xs font-semibold text-[#526077] dark:text-[#94a3b8] mb-1">
-                Poin maksimal (cap)
+                Poin per set (Target)
               </label>
               <input
                 type="number"
-                min={10}
-                max={42}
+                min={1}
+                max={100}
                 value={source.maxPoint}
-                onChange={(e) => commit({ ...source, maxPoint: Number(e.target.value) || 30 }, false)}
+                onChange={(e) => commit({ ...source, maxPoint: Number(e.target.value) || 21 }, false)}
                 className="w-full h-10 px-3 rounded-xl border border-[#dde4ee] dark:border-[#1f2b3e] bg-transparent text-sm font-mono tabular-nums"
               />
             </div>
           </div>
+
+          {source.format === 'custom' && (
+            <div className="space-y-1.5">
+              <label className="block text-xs font-semibold text-[#526077] dark:text-[#94a3b8]">
+                Preset Cepat Target Poin Custom:
+              </label>
+              <div className="flex flex-wrap gap-2">
+                {[12, 15, 21, 24, 30].map((pt) => (
+                  <button
+                    key={pt}
+                    type="button"
+                    onClick={() => commit({ ...source, maxPoint: pt }, false)}
+                    className={`h-8 px-3 rounded-lg border text-xs font-mono font-semibold ${
+                      source.maxPoint === pt
+                        ? 'border-[#198744] dark:border-[#d4ff33] bg-[#f4fbf6] dark:bg-[#111e18] text-[#136d36] dark:text-[#d4ff33]'
+                        : 'border-[#dde4ee] dark:border-[#1f2b3e] hover:border-[#198744]'
+                    }`}
+                  >
+                    {pt} Poin
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <input

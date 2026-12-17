@@ -81,6 +81,15 @@ export const FORMAT_SPECS: Record<ScoringFormat, FormatSpec> = {
     maxPoint: 32,
     defaultDeuce: false,
   },
+  'custom': {
+    id: 'custom',
+    label: 'Custom Rally Poin',
+    shortLabel: 'Custom',
+    sport: 'badminton',
+    target: 21,
+    maxPoint: 21,
+    defaultDeuce: false,
+  },
 };
 
 export function padelPointLabel(pts: number, opp: number, goldenPoint?: boolean): string {
@@ -193,8 +202,8 @@ export function applyRallyPoint(
   }
 
   // Standard badminton game completion check
-  const target = spec.target;
-  const maxPt = next.maxPoint || spec.maxPoint;
+  const target = fixture.format === 'custom' ? fixture.maxPoint : spec.target;
+  const maxPt = fixture.format === 'custom' ? fixture.maxPoint + 4 : (next.maxPoint || spec.maxPoint);
   const l = next.scoreLeft;
   const r = next.scoreRight;
   const lead = Math.abs(l - r);

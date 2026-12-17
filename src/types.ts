@@ -127,7 +127,8 @@ export type ScoringFormat =
   | 'badminton-pindah-15'
   | 'padel-classic'
   | 'padel-golden'
-  | 'padel-americano';
+  | 'padel-americano'
+  | 'custom';
 
 export interface SetScore {
   left: number;
@@ -141,7 +142,7 @@ export interface MatchFixture {
   label: string;
   sport: Sport;
   format: ScoringFormat;
-  bestOf: 1 | 3;
+  bestOf: 1 | 3 | 5;
   deuce: boolean;
   maxPoint: number;
   teamLeftNames: string[];
