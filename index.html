@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>B-SCORE · Skor badminton &amp; padel, mabar, klasemen</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='9' fill='%230e172a'/%3E%3Cpath d='M8.5 27.5L10.5 8.5H14L12 27.5H8.5Z' fill='%2334d399'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M15 8.5H21.6C25.2 8.5 27.4 10.4 27.1 13.4C26.9 15.4 25.4 16.9 23.4 17.5C26 18.1 27.6 19.9 27.3 22.8C27 25.9 24.6 27.5 20.6 27.5H13L15 8.5ZM17.2 11.8L16.8 15.9H20.6C22.1 15.9 23.1 15.1 23.2 13.8C23.3 12.6 22.4 11.8 20.9 11.8H17.2ZM16.4 19.4L15.9 24.1H20.1C21.8 24.1 22.9 23.2 23 21.8C23.1 20.3 22.1 19.4 20.3 19.4H16.4Z' fill='%23d4ff33'/%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="Platform komunitas badminton dan padel lengkap: mabar, skor live dengan suara, layar tayang TV, laga padel, papan rotasi, klasemen, iuran kas, coach, analisis reli 3D, siaran overlay, dan pusat bantuan."
+    />
+    <meta property="og:title" content="B-SCORE · Skor badminton &amp; padel, mabar, klasemen" />
+    <meta
+      property="og:description"
+      content="Kelola mabar, catat skor live, pantau klasemen, atur iuran kas, hingga analisis reli 3D untuk komunitas badminton dan padel."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#f4f7fb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vskor-theme');
+          var dark = saved === 'dark';
+          document.documentElement.classList.toggle('dark', dark);
+          document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#070a10' : '#f4f7fb');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[#f4f7fb] text-[#131b2c] dark:bg-[#070a10] dark:text-[#f2f5fa] antialiased selection:bg-[#d4ff33] selection:text-[#0e172a]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
